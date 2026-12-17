@@ -35,7 +35,7 @@ keywords = [
     "monorepo",
 ]
 dependencies = [
-    "loguru>=0.7.3",
+    "loguru>=0.8.0",
     # mcp 2.x removed the Server.list_tools()/call_tool() decorators that
     # codebase_rag/mcp/server.py registers its handlers with, and every
     # documented install resolves this range rather than uv.lock (#2519).
@@ -43,24 +43,24 @@ dependencies = [
     # Only the providers codebase_rag/providers imports. The `pydantic-ai`
     # meta-package also installs logfire, evals, a CLI and a web UI, none used.
     "pydantic-ai-slim[anthropic,google,openai]>=2.0.0",
-    "pydantic-settings>=2.12.0",
-    "pymgclient>=1.5.1",
-    "python-dotenv>=1.2.1",
-    "tiktoken>=0.12.0",
+    "pydantic-settings>=2.16.4",
+    "pymgclient>=1.6.0",
+    "python-dotenv>=1.2.4",
+    "tiktoken>=0.14.0",
     "tomli-w>=1.2.0",
     "tree-sitter-python>=0.25.0",
     "tree-sitter==0.26.0",
-    "watchdog>=6.0.0",
-    "typer>=0.21.1",
-    "rich>=14.2.0",
-    "prompt-toolkit>=3.0.52",
+    "watchdog>=7.1.1",
+    "typer>=0.29.4",
+    "rich>=15.0.0",
+    "prompt-toolkit>=3.0.53",
     "diff-match-patch>=20241021",
-    "click>=8.3.3",
-    "protobuf>=6.33.5",
+    "click>=8.4.2",
+    "protobuf>=7.37.0",
     "defusedxml>=0.7.1",
-    "huggingface-hub[hf-xet]>=1.7.2",
-    "pathspec>=1.0.4",
-    "pygments>=2.20.0",
+    "huggingface-hub[hf-xet]>=2.8.0",
+    "pathspec>=1.1.1",
+    "pygments>=2.21.0",
 ]
 
 [project.scripts]
@@ -76,6 +76,12 @@ package = true
 # below the 2.14.0 fix for GHSA-ffc3-869f-jxw9 and its sibling advisories.
 # Drop this once a semgrep release accepts pyjwt>=2.14.0.
 override-dependencies = ["pyjwt[crypto]>=2.14.0"]
+# Held back from latest, each with the test that failed on the newer release:
+# pytest 9.2 breaks monkeypatch.setattr on pydantic-settings instances (~100 tests);
+# tree-sitter-c-sharp 0.25 regresses 39 C# extraction tests; ast-grep-py 0.51 fails
+# the rule-fires and Haskell tier tests; pydantic-ai-slim 2.82 model catalog rejects
+# previously valid model ids such as gpt-4o.
+constraint-dependencies = ["pytest==9.1.1", "tree-sitter-c-sharp==0.23.5", "ast-grep-py==0.45.3", "pydantic-ai-slim==2.51.0"]
 
 # Patched grammars: upstream tree-sitter-c drops declarations after a
 # #define whose value embeds a block comment (issue #555). Our forks carry
@@ -108,16 +114,16 @@ codec = ["schema.proto"]
 
 [project.optional-dependencies]
 test = [
-    "jedi>=0.19",
+    "jedi>=0.20.2",
     "pytest>=8.4.1",
-    "pytest-asyncio>=1.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-xdist>=3.8.0",
-    "testcontainers>=4.9.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "pytest-xdist>=3.9.0",
+    "testcontainers>=4.15.0",
     "libclang>=18.1.1",
-    "filelock>=3.12",
+    "filelock>=4.6.1",
     "ast-grep-py>=0.44.0",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.5",
 ]
 
 cpp = [
@@ -127,45 +133,45 @@ cpp = [
 # Neo4j is an optional backend (issue #1590): Memgraph remains the default,
 # so a default install must not pay for a driver it will never load.
 neo4j = [
-    "neo4j>=5.28.1",
+    "neo4j>=6.4.1",
 ]
 
 treesitter-full = [
-    "tree-sitter-python>=0.23.6",
-    "tree-sitter-javascript>=0.23.1",
+    "tree-sitter-python>=0.25.0",
+    "tree-sitter-javascript>=0.25.0",
     "tree-sitter-typescript>=0.23.2",
-    "tree-sitter-rust>=0.24.0",
-    "tree-sitter-go>=0.23.4",
-    "tree-sitter-scala>=0.24.0",
+    "tree-sitter-rust>=0.24.2",
+    "tree-sitter-go>=0.25.0",
+    "tree-sitter-scala>=0.26.15",
     "tree-sitter-java>=0.23.5",
     "tree-sitter-c>=0.24.1",
     "tree-sitter-cpp>=0.23.0",
-    "tree-sitter-lua>=0.0.19",
-    "tree-sitter-php>=0.24.1",
+    "tree-sitter-lua>=0.5.0",
+    "tree-sitter-php>=0.25.2",
     "tree-sitter-c-sharp>=0.23.5",
     # Exact pin: PyPI's tree-sitter-dart is a single-maintainer repackaging of
     # a fork, so a new release is a new publisher decision, not a grammar fix.
     "tree-sitter-dart==0.1.0",
-    "tree-sitter-sql>=0.3.11",
-    "tree-sitter-markdown>=0.5.1",
+    "tree-sitter-sql>=0.3.13",
+    "tree-sitter-markdown>=0.5.4",
 ]
 
 semantic = [
-    "qdrant-client>=1.9.0",
-    "torch>=2.6.0",
-    "transformers>=5.0.0",
+    "qdrant-client>=1.20.1",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
 ]
 
 milvus = [
-    "pymilvus[milvus-lite]>=3.0.0",
+    "pymilvus[milvus-lite]>=3.0.5",
 ]
 
 ast-grep = [
     "ast-grep-py>=0.44.0",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.5",
 ]
 python-semantics = [
-    "jedi>=0.19",
+    "jedi>=0.20.2",
 ]
 
 [tool.ruff]
@@ -257,23 +263,23 @@ markers = [
 
 [dependency-groups]
 dev = [
-    "bandit>=1.9.2",
-    "coverage>=7.13.0",
-    "pre-commit>=4.2.0",
-    "pyinstaller>=6.14.1",
+    "bandit>=1.9.4",
+    "coverage>=7.18.0",
+    "pre-commit>=4.7.0",
+    "pyinstaller>=6.22.3",
     "pytest>=9.0.2",
-    "pytest-xdist>=3.8.0",
-    "ruff>=0.5.5",
-    "semgrep>=1.79.0",
-    "ty>=0.0.7",
-    "types-protobuf>=5.0.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+    "semgrep>=1.190.0",
+    "ty>=1.5.0",
+    "types-protobuf>=7.36.2.20261217",
 ]
 docs = [
     # Exact pin while Zensical is pre-1.0.
     "zensical==0.0.65",
 ]
 fuzz = [
-    "atheris>=2.3.0",
+    "atheris>=3.1.0",
 ]
 
 [tool.bandit]

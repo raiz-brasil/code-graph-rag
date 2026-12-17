@@ -52,9 +52,9 @@ def _walk(node: object) -> int:
         count += 1
         # Touch the attributes the extraction code reads. A grammar that
         # returns a malformed node fails here rather than deep inside ingest.
-        _ = current.type  # type: ignore[attr-defined]
-        _ = current.start_byte, current.end_byte  # type: ignore[attr-defined]
-        stack.extend(current.children)  # type: ignore[attr-defined]
+        _ = current.type  # ty: ignore[missing-attribute]
+        _ = current.start_byte, current.end_byte  # ty: ignore[missing-attribute]
+        stack.extend(current.children)  # ty: ignore[missing-attribute]
     return count
 
 
@@ -87,16 +87,16 @@ def _extract_names(language: cs.SupportedLanguage, root: object, source: bytes) 
     stack = [root]
     while stack:
         current = stack.pop()
-        if current.type in wanted:  # type: ignore[attr-defined]
+        if current.type in wanted:  # ty: ignore[missing-attribute]
             # A None return is a legitimate "no name here"; a raise is not.
             # #1797's UnicodeDecodeError suppression was removed with the fix:
             # the extractors decode with errors="replace", so an undecodable
             # byte can no longer raise here and a regression would surface as
             # a crash rather than being silently tolerated.
-            name = fqn_spec.get_name(current)  # type: ignore[arg-type]
+            name = fqn_spec.get_name(current)  # ty: ignore[invalid-argument-type]
             if name is not None:
                 _check_truncated_name(language, current, name, source)
-        stack.extend(current.children)  # type: ignore[attr-defined]
+        stack.extend(current.children)  # ty: ignore[missing-attribute]
 
 
 def _check_truncated_name(
@@ -203,18 +203,18 @@ def _name_span(node: object, name: str) -> tuple[int, int] | None:
     if not name:
         return None
     encoded = name.encode(cs.ENCODING_UTF8)
-    direct = node.child_by_field_name("name")  # type: ignore[attr-defined]
+    direct = node.child_by_field_name("name")  # ty: ignore[missing-attribute]
     if direct is not None and direct.text == encoded:
         return direct.start_byte, direct.end_byte
 
     stack = [node]
     while stack:
         current = stack.pop(0)
-        if current is not node and current.text == encoded and not current.children:  # type: ignore[attr-defined]
-            return current.start_byte, current.end_byte  # type: ignore[attr-defined]
-        stack.extend(current.children)  # type: ignore[attr-defined]
+        if current is not node and current.text == encoded and not current.children:  # ty: ignore[missing-attribute]
+            return current.start_byte, current.end_byte  # ty: ignore[missing-attribute]
+        stack.extend(current.children)  # ty: ignore[missing-attribute]
 
-    ancestor = node.parent  # type: ignore[attr-defined]
+    ancestor = node.parent  # ty: ignore[missing-attribute]
     for _ in range(_NAME_SPAN_ANCESTOR_LIMIT):
         if ancestor is None:
             break
@@ -240,7 +240,7 @@ def _run_queries(language: cs.SupportedLanguage, tree: object) -> None:
         query = queries.get(key)
         if query is None:
             continue
-        captures = sorted_captures(QueryCursor(query), tree.root_node)  # type: ignore[attr-defined]
+        captures = sorted_captures(QueryCursor(query), tree.root_node)  # ty: ignore[missing-attribute]
         for nodes in captures.values():
             for node in nodes:
                 _ = node.type, node.start_byte

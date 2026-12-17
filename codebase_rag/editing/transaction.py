@@ -24,7 +24,7 @@ import sys
 import tempfile
 import threading
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager, nullcontext
 from datetime import UTC, datetime
 from pathlib import Path
@@ -119,7 +119,7 @@ def _unlock_file(handle: IO[bytes]) -> None:
 
 
 @contextmanager
-def _repo_lock(root: Path) -> Iterator[None]:
+def _repo_lock(root: Path) -> Generator[None, None, None]:
     with _thread_lock(root):
         lock_path = root / cs.EDIT_LOCK_FILENAME
         with lock_path.open("ab") as handle:
@@ -658,7 +658,7 @@ def _undo_newest(root: Path) -> TransactionOutcome | None:
 
 
 @contextmanager
-def transaction(repo_root: Path) -> Iterator[EditTransaction]:
+def transaction(repo_root: Path) -> Generator[EditTransaction, None, None]:
     """`with transaction(root) as tx: tx.stage(...)`; rolls back on exception."""
     tx = EditTransaction(repo_root)
     try:
