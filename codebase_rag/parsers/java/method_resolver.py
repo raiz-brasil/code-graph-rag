@@ -1277,7 +1277,7 @@ class JavaMethodResolverMixin:
             complete=complete,
         )
         if complete:
-            return walked._replace(unreachable=missed)
+            return walked._replace(unreachable=frozenset(missed))
         if self._is_jdk_type(root):
             return walked._replace(
                 unreachable=frozenset(p for p in missed if self._names_project_type(p))
@@ -1533,7 +1533,7 @@ class JavaMethodResolverMixin:
         return None
 
     def _resolve_java_method_return_type(
-        self, method_call: str, module_qn: str
+        self, method_call: str, module_qn: str, /
     ) -> str | None:
         if not method_call:
             return None
@@ -1707,7 +1707,7 @@ class JavaMethodResolverMixin:
             return None
         return self._declared_return_type_of(resolved[1])
 
-    def _declared_return_type_of(self, method_qn: str) -> str | None:
+    def _declared_return_type_of(self, method_qn: str, /) -> str | None:
         open_idx = method_qn.find(cs.CHAR_PAREN_OPEN)
         unsignatured = method_qn[:open_idx] if open_idx >= 0 else method_qn
         class_qn, _, method_name = unsignatured.rpartition(cs.SEPARATOR_DOT)

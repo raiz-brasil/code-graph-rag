@@ -9,7 +9,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import ExitStack, contextmanager
 from http.client import HTTPMessage
 from typing import IO, Protocol
@@ -29,7 +29,7 @@ if sys.platform == "win32":  # pragma: no cover - platform
 
 # pymgclient 1.6 re-exports its C extension through `import *`, which a type
 # checker cannot see into, so the exception type is bound once here.
-_MgclientError: type[Exception] = mgclient.Error  # ty: ignore[unresolved-attribute]
+_MgclientError: type[Exception] = mgclient.Error  # ty: ignore[missing-attribute]
 
 
 class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
@@ -156,7 +156,7 @@ def _mgclient_own_c_runtime() -> _CRuntime | None:
 
 
 @contextmanager
-def _stderr_into(runtime: _CRuntime, capture: IO[bytes]) -> Iterator[None]:
+def _stderr_into(runtime: _CRuntime, capture: IO[bytes]) -> Generator[None, None, None]:
     try:
         saved: int | None = runtime.dup(cs.NATIVE_STDERR_FD)
     except OSError:
@@ -190,7 +190,7 @@ def _stderr_into(runtime: _CRuntime, capture: IO[bytes]) -> Iterator[None]:
 
 
 @contextmanager
-def _mgclient_stderr_to_debug_log() -> Iterator[None]:
+def _mgclient_stderr_to_debug_log() -> Generator[None, None, None]:
     with _NATIVE_STDERR_LOCK, tempfile.TemporaryFile() as capture:
         # Text Python still buffers for the terminal belongs there, not in
         # the capture.

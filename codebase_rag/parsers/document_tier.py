@@ -867,7 +867,7 @@ def _load_parser() -> Parser | None:
     except ImportError:
         return None
     try:
-        return Parser(Language(tree_sitter_markdown.language()))
+        return Parser(Language(tree_sitter_markdown.language()))  # ty: ignore[deprecated]
     except Exception as exc:  # noqa: BLE001
         logger.warning("markdown grammar unavailable, document tier disabled: {}", exc)
         return None
@@ -887,7 +887,7 @@ def _load_inline_parser() -> Parser | None:
     except ImportError:
         return None
     try:
-        return Parser(Language(tree_sitter_markdown.inline_language()))
+        return Parser(Language(tree_sitter_markdown.inline_language()))  # ty: ignore[deprecated]
     except Exception as exc:  # noqa: BLE001
         logger.warning("markdown inline grammar unavailable, no link edges: {}", exc)
         return None
