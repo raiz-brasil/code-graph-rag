@@ -78,9 +78,9 @@ package = true
 override-dependencies = ["pyjwt[crypto]>=2.14.0"]
 # Held back from latest, each with the test that failed on the newer release:
 # pytest 9.2 breaks monkeypatch.setattr on pydantic-settings instances (~100 tests);
-# tree-sitter-c-sharp 0.25 regresses 39 C# extraction tests; ast-grep-py 0.51 fails
+# tree-sitter-c-sharp 0.25 fails 39 tests across three C# test modules; ast-grep-py 0.51 fails
 # the rule-fires and Haskell tier tests; pydantic-ai-slim 2.82 model catalog rejects
-# previously valid model ids such as gpt-4o.
+# model ids it accepted before, e.g. gpt-3.5-turbo-16k.
 constraint-dependencies = ["pytest==9.1.1", "tree-sitter-c-sharp==0.23.5", "ast-grep-py==0.45.3", "pydantic-ai-slim==2.51.0"]
 
 # Patched grammars: upstream tree-sitter-c drops declarations after a
