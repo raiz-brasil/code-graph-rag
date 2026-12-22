@@ -145,8 +145,8 @@ def _created_count(results: Sequence[ResultRow]) -> int:
 
 # pymgclient 1.6 re-exports its C extension through `import *`, which a type
 # checker cannot see into, so the exception types are bound once here.
-_MgclientDatabaseError: type[Exception] = mgclient.DatabaseError  # ty: ignore[unresolved-attribute]
-_MgclientOperationalError: type[Exception] = mgclient.OperationalError  # ty: ignore[unresolved-attribute]
+_MgclientDatabaseError: type[Exception] = mgclient.DatabaseError  # ty: ignore[missing-attribute]
+_MgclientOperationalError: type[Exception] = mgclient.OperationalError  # ty: ignore[missing-attribute]
 
 
 def is_query_rejection(error: BaseException) -> bool:

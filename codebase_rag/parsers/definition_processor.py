@@ -309,7 +309,7 @@ class DefinitionProcessor(
         # method node Pass 2 registered, so Pass-3 caller attribution reuses
         # the registered label/qn instead of re-deriving them structurally
         # (the walks diverge on preprocessor-distorted class bodies).
-        self.function_locations: FunctionLocations = FunctionLocations()
+        self.function_locations = FunctionLocations()
         # {rel path: [full line spans]} of every C/C++ function/method the
         # tree-sitter pass ingested; the hybrid C++ frontend's macro-use
         # CALLS resolve against these after Pass 2 (see CppDefinitionSpan).
@@ -795,7 +795,9 @@ class DefinitionProcessor(
             cs.NodeLabel.EXTERNAL_PACKAGE, {cs.KEY_NAME: dep_name}
         )
 
-        rel_properties = {cs.KEY_VERSION_SPEC: dep_spec} if dep_spec else {}
+        rel_properties: PropertyDict = (
+            {cs.KEY_VERSION_SPEC: dep_spec} if dep_spec else {}
+        )
         if properties:
             rel_properties |= properties
 

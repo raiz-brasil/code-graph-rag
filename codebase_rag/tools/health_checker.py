@@ -3,7 +3,7 @@ from __future__ import annotations
 import importlib
 import os
 import subprocess
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 
 import httpx
@@ -22,11 +22,11 @@ from ..utils.endpoints import join_endpoint_path, strip_v1_suffix
 
 # pymgclient 1.6 re-exports its C extension through `import *`, which a type
 # checker cannot see into, so the exception type is bound once here.
-_MgclientError: type[Exception] = mgclient.Error  # ty: ignore[unresolved-attribute]
+_MgclientError: type[Exception] = mgclient.Error  # ty: ignore[missing-attribute]
 
 
 @contextmanager
-def _backend_connection() -> Iterator[ConnectionProtocol]:
+def _backend_connection() -> Generator[ConnectionProtocol, None, None]:
     """Open a connection to whichever graph engine is configured.
 
     Health output must describe the backend actually in use, so this
